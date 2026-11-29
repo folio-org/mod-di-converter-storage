@@ -30,7 +30,7 @@
     <folio-di-support.version>4.1.0-SNAPSHOT</folio-di-support.version>
     <data-import-utils.version>3.0.0-SNAPSHOT</data-import-utils.version>
     <vertx.version>5.2.3</vertx.version>
-    <spring.version>7.0.10</spring.version>
+    <spring.version>7.1.0</spring.version>
     <aspectj.version>1.9.27</aspectj.version>
     <caffeine.version>3.3.1</caffeine.version>
     <log4j.version>2.26.1</log4j.version>
@@ -47,7 +47,7 @@
     <copy-rename-maven-plugin.version>1.0.1</copy-rename-maven-plugin.version>
     <maven-release-plugin.version>3.3.1</maven-release-plugin.version>
     <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
-    <versions-maven-plugin.version>2.25.2</versions-maven-plugin.version>
+    <versions-maven-plugin.version>2.25.3</versions-maven-plugin.version>
     <build-helper-maven-plugin.version>3.8.0</build-helper-maven-plugin.version>
     <aspectj-maven-plugin.version>1.14.1</aspectj-maven-plugin.version>
     <properties-maven-plugin.version>1.4.0</properties-maven-plugin.version>
