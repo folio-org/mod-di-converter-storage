@@ -1,11 +1,11 @@
 package org.folio.rest.impl;
 
-import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
-import static org.apache.http.HttpStatus.SC_CREATED;
-import static org.apache.http.HttpStatus.SC_NOT_FOUND;
-import static org.apache.http.HttpStatus.SC_NO_CONTENT;
-import static org.apache.http.HttpStatus.SC_OK;
-import static org.apache.http.HttpStatus.SC_UNPROCESSABLE_ENTITY;
+import static org.folio.HttpStatus.SC_BAD_REQUEST;
+import static org.folio.HttpStatus.SC_CREATED;
+import static org.folio.HttpStatus.SC_NOT_FOUND;
+import static org.folio.HttpStatus.SC_NO_CONTENT;
+import static org.folio.HttpStatus.SC_OK;
+import static org.folio.HttpStatus.SC_UNPROCESSABLE_CONTENT;
 import static org.folio.dataimport.testsupport.postgres.PostgresTestSupport.clearTable;
 import static org.folio.rest.jaxrs.model.MarcFieldProtectionSetting.Source;
 import static org.folio.support.TestUtil.FIELD_PROTECTION_SETTINGS_PATH;
@@ -114,7 +114,7 @@ class FieldProtectionSettingsRestTest extends AbstractRestTest {
   @Test
   void shouldReturnBadRequestOnPostWhenNoSettingPassedInBody() {
     postRequest(FIELD_PROTECTION_SETTINGS_PATH, new JsonObject().toString())
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should return 422 Unprocessable Entity on POST when invalid field is passed in body")
@@ -124,7 +124,7 @@ class FieldProtectionSettingsRestTest extends AbstractRestTest {
       .put("invalidField", "value");
 
     postRequest(FIELD_PROTECTION_SETTINGS_PATH, setting.encode())
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should create setting on POST")
@@ -144,7 +144,7 @@ class FieldProtectionSettingsRestTest extends AbstractRestTest {
   @Test
   void shouldReturnBadRequestOnPutWhenNoSettingPassedInBody() {
     putRequest(FIELD_PROTECTION_SETTINGS_PATH + "/" + UUID.randomUUID(), new JsonObject().toString())
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should return 422 Unprocessable Entity on PUT when invalid field is passed in body")
@@ -154,7 +154,7 @@ class FieldProtectionSettingsRestTest extends AbstractRestTest {
       .put("invalidField", "value");
 
     putRequest(FIELD_PROTECTION_SETTINGS_PATH + "/" + UUID.randomUUID(), invalidFileExtension.encode())
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should return 404 Not Found on PUT when setting does not exist")

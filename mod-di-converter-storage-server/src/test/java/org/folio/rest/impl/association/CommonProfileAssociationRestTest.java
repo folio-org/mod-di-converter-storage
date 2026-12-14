@@ -26,7 +26,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import org.apache.http.HttpStatus;
+import org.folio.HttpStatus;
 import org.folio.rest.impl.association.wrapper.ActionProfileWrapper;
 import org.folio.rest.impl.association.wrapper.JobProfileWrapper;
 import org.folio.rest.impl.association.wrapper.MappingProfileWrapper;
@@ -317,7 +317,7 @@ class CommonProfileAssociationRestTest extends AbstractRestTest {
   @Test
   void shouldReturnBadRequestOnPost() {
     postRequest(ASSOCIATED_PROFILES_PATH, new JobProfile())
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY);
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should return 404 Not Found on DELETE (action to action)")
@@ -1090,7 +1090,7 @@ class CommonProfileAssociationRestTest extends AbstractRestTest {
                                            ProfileType detailContentType) {
     putRequest(associatedProfileByIdUrl(UUID.randomUUID().toString()), new JobProfile(),
       queryParams(masterContentType, detailContentType))
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY);
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT);
   }
 
   private void shouldReturnNotFoundOnPut(ProfileType masterType, String masterId,

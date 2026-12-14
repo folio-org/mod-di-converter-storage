@@ -1,12 +1,12 @@
 package org.folio.rest.impl;
 
-import static org.apache.http.HttpStatus.SC_CONFLICT;
-import static org.apache.http.HttpStatus.SC_CREATED;
-import static org.apache.http.HttpStatus.SC_NOT_FOUND;
-import static org.apache.http.HttpStatus.SC_NO_CONTENT;
-import static org.apache.http.HttpStatus.SC_OK;
-import static org.apache.http.HttpStatus.SC_UNPROCESSABLE_ENTITY;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.folio.HttpStatus.SC_CONFLICT;
+import static org.folio.HttpStatus.SC_CREATED;
+import static org.folio.HttpStatus.SC_NOT_FOUND;
+import static org.folio.HttpStatus.SC_NO_CONTENT;
+import static org.folio.HttpStatus.SC_OK;
+import static org.folio.HttpStatus.SC_UNPROCESSABLE_CONTENT;
 import static org.folio.rest.jaxrs.model.ActionProfile.Action.UPDATE;
 import static org.folio.rest.jaxrs.model.ActionProfile.FolioRecord.MARC_BIBLIOGRAPHIC;
 import static org.folio.rest.jaxrs.model.MatchDetail.MatchCriterion.EXACTLY_MATCHES;
@@ -157,7 +157,7 @@ class MatchProfileRestTest extends AbstractRestTest {
   void shouldReturnBadRequestOnPost() {
     createProfiles();
     postRequest(MATCH_PROFILES_PATH, new JsonObject().toString())
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should create profile on POST")
@@ -172,7 +172,7 @@ class MatchProfileRestTest extends AbstractRestTest {
       .body("profile.userInfo.userName", is("@janedoe"));
 
     postRequest(MATCH_PROFILES_PATH, MATCH_PROFILE_1)
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should create profile with given ID on POST")
@@ -191,7 +191,7 @@ class MatchProfileRestTest extends AbstractRestTest {
         .withTags(new Tags().withTagList(Arrays.asList("lorem", "ipsum")))
         .withIncomingRecordType(EntityType.MARC_BIBLIOGRAPHIC)
         .withExistingRecordType(EntityType.MARC_BIBLIOGRAPHIC)))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("Match profile with id 'GOA' already exists"));
   }
 
@@ -199,7 +199,7 @@ class MatchProfileRestTest extends AbstractRestTest {
   @Test
   void shouldReturnBadRequestOnPut() {
     putRequest(MATCH_PROFILES_PATH + "/" + UUID.randomUUID(), new JsonObject().toString())
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should return 404 when PUT targets a non-existent profile")
@@ -226,7 +226,7 @@ class MatchProfileRestTest extends AbstractRestTest {
     // act + assert
     createdProfile.getProfile().setName(MATCH_PROFILE_1.getProfile().getName());
     putRequest(MATCH_PROFILES_PATH + "/" + createdProfile.getProfile().getId(), createdProfile)
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should update profile on PUT")
@@ -494,7 +494,7 @@ class MatchProfileRestTest extends AbstractRestTest {
   @Test
   void shouldReturnBadRequestWhenChildOrParentIsNotEmptyOnPost() {
     postRequest(MATCH_PROFILES_PATH, MATCH_PROFILE_NOT_EMPTY_CHILD_AND_PARENT)
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("Match profile read-only 'child' field should be empty"))
       .body("errors[1].message", is("Match profile read-only 'parent' field should be empty"));
   }
@@ -509,7 +509,7 @@ class MatchProfileRestTest extends AbstractRestTest {
 
     // assert
     putRequest(MATCH_PROFILES_PATH + "/" + matchProfile.getProfile().getId(), MATCH_PROFILE_NOT_EMPTY_CHILD_AND_PARENT)
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("Match profile read-only 'child' field should be empty"))
       .body("errors[1].message", is("Match profile read-only 'parent' field should be empty"));
   }
@@ -525,7 +525,7 @@ class MatchProfileRestTest extends AbstractRestTest {
 
     // act & assert
     postRequest(MATCH_PROFILES_PATH, dto)
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is(BLANK_QUALIFIER_VALUE_MESSAGE));
   }
 
@@ -538,7 +538,7 @@ class MatchProfileRestTest extends AbstractRestTest {
 
     // act & assert
     postRequest(MATCH_PROFILES_PATH, dto)
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is(BLANK_QUALIFIER_VALUE_MESSAGE));
   }
 
@@ -551,7 +551,7 @@ class MatchProfileRestTest extends AbstractRestTest {
 
     // act & assert
     postRequest(MATCH_PROFILES_PATH, dto)
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is(MISSING_QUALIFIER_TYPE_MESSAGE));
   }
 
@@ -593,7 +593,7 @@ class MatchProfileRestTest extends AbstractRestTest {
 
     // act & assert
     putRequest(MATCH_PROFILES_PATH + "/" + created.getProfile().getId(), update)
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is(BLANK_QUALIFIER_VALUE_MESSAGE));
   }
 

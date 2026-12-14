@@ -1,12 +1,12 @@
 package org.folio.rest.impl;
 
 import static java.util.Collections.emptyList;
-import static org.apache.http.HttpStatus.SC_CREATED;
-import static org.apache.http.HttpStatus.SC_NOT_FOUND;
-import static org.apache.http.HttpStatus.SC_NO_CONTENT;
-import static org.apache.http.HttpStatus.SC_OK;
-import static org.apache.http.HttpStatus.SC_UNPROCESSABLE_ENTITY;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.folio.HttpStatus.SC_CREATED;
+import static org.folio.HttpStatus.SC_NOT_FOUND;
+import static org.folio.HttpStatus.SC_NO_CONTENT;
+import static org.folio.HttpStatus.SC_OK;
+import static org.folio.HttpStatus.SC_UNPROCESSABLE_CONTENT;
 import static org.folio.rest.jaxrs.model.ActionProfile.Action.CREATE;
 import static org.folio.rest.jaxrs.model.ActionProfile.Action.MODIFY;
 import static org.folio.rest.jaxrs.model.ActionProfile.Action.UPDATE;
@@ -141,7 +141,7 @@ class JobProfileRestTest extends AbstractRestTest {
   void shouldReturnBadRequestOnPost() {
     createProfiles();
     postRequest(JOB_PROFILES_PATH, new JsonObject().toString())
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should create profile on POST")
@@ -159,7 +159,7 @@ class JobProfileRestTest extends AbstractRestTest {
       .body("profile.dataType", is(jobProfile.getProfile().getDataType().value()));
 
     postRequest(JOB_PROFILES_PATH, jobProfile)
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("Job profile 'Bla' already exists"));
   }
 
@@ -183,7 +183,7 @@ class JobProfileRestTest extends AbstractRestTest {
         .withDataType(MARC)), "createAction2", "mappingCreate2");
 
     postRequest(JOB_PROFILES_PATH, jobProfile2)
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("Job profile with id 'GOA' already exists"));
   }
 
@@ -194,7 +194,7 @@ class JobProfileRestTest extends AbstractRestTest {
       .put("name", "Bla");
 
     postRequest(JOB_PROFILES_PATH, jobProfileWithoutDataType.encode())
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should return bad request on POST when job profile has an invalid field")
@@ -206,7 +206,7 @@ class JobProfileRestTest extends AbstractRestTest {
       .put("invalidField", "value");
 
     postRequest(JOB_PROFILES_PATH, jobProfile.encode())
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should return bad request on POST when job profile links UPDATE action without match profile")
@@ -234,7 +234,7 @@ class JobProfileRestTest extends AbstractRestTest {
         .withName("testJob")
         .withDataType(MARC))
       .withAddedRelations(List.of(invalidAssociation)))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is(String.format("ActionProfile with id '%s' and action UPDATE requires linked MatchProfile",
@@ -267,7 +267,7 @@ class JobProfileRestTest extends AbstractRestTest {
         .withName("testJob")
         .withDataType(MARC))
       .withAddedRelations(List.of(invalidAssociation)))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Modify action cannot be used as a standalone action"))
@@ -325,7 +325,7 @@ class JobProfileRestTest extends AbstractRestTest {
         .withName("testJob")
         .withDataType(MARC))
       .withAddedRelations(List.of(invalidAssociation1, invalidAssociation2)))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Modify action cannot be used as a standalone action"))
@@ -425,7 +425,7 @@ class JobProfileRestTest extends AbstractRestTest {
         .withName("testJob")
         .withDataType(MARC))
       .withDeletedRelations(List.of(deleteAssociation)))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Modify action cannot be used as a standalone action"))
@@ -544,7 +544,7 @@ class JobProfileRestTest extends AbstractRestTest {
         .withName("testJob")
         .withDataType(MARC))
       .withDeletedRelations(List.of(deleteAssociation)))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Modify action cannot be used right after a Match"))
@@ -592,7 +592,7 @@ class JobProfileRestTest extends AbstractRestTest {
         .withName("testJob")
         .withDataType(MARC))
       .withAddedRelations(List.of(invalidAssociationMatchToJobProfile, invalidAssociationActionToMatch)))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Modify action cannot be used right after a Match"))
@@ -640,7 +640,7 @@ class JobProfileRestTest extends AbstractRestTest {
   @Test
   void shouldReturnBadRequestOnPut() {
     putRequest(JOB_PROFILES_PATH + "/" + UUID.randomUUID(), new JsonObject().toString())
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should return not found on PUT when profile does not exist")
@@ -751,7 +751,7 @@ class JobProfileRestTest extends AbstractRestTest {
       .put("invalidField", "value");
 
     putRequest(JOB_PROFILES_PATH + "/" + jobProfile.getProfile().getId(), jobProfileJson.encode())
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should return not found on GET by ID when profile does not exist")
@@ -784,7 +784,7 @@ class JobProfileRestTest extends AbstractRestTest {
   @Test
   void shouldReturnBadRequestOnPostJobProfileWithEmptyAssociations() {
     postRequest(JOB_PROFILES_PATH, JOB_PROFILE_3.withAddedRelations(emptyList()))
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should unlink one action profile when two identical action profiles are linked")
@@ -1069,7 +1069,7 @@ class JobProfileRestTest extends AbstractRestTest {
       JOB_PROFILES_PATH + "/" + jobProfileToUpdate.getProfile().getId(),
       jobProfileToUpdate.withAddedRelations(List.of(invalidAssociation))
     )
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is(String.format("ActionProfile with id '%s' and action UPDATE requires linked MatchProfile",
@@ -1089,7 +1089,7 @@ class JobProfileRestTest extends AbstractRestTest {
     putRequest(JOB_PROFILES_PATH + "/" + jobProfileToUpdate.getProfile().getId(), jobProfileToUpdate
       .withDeletedRelations(jobProfileToUpdate.getAddedRelations())
       .withAddedRelations(emptyList()))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Job profile does not contain any associations"))
@@ -1131,7 +1131,7 @@ class JobProfileRestTest extends AbstractRestTest {
     putRequest(JOB_PROFILES_PATH + "/" + jobProfileToUpdate.getProfile().getId(), jobProfileToUpdate
       .withDeletedRelations(List.of(jobProfileToUpdate.getAddedRelations().get(1)))
       .withAddedRelations(emptyList()))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Linked ActionProfile was not found after MatchProfile"))
@@ -1152,7 +1152,7 @@ class JobProfileRestTest extends AbstractRestTest {
       createJobProfile(JOB_PROFILE_1, new MatchProfileWrapper(matchUpdateDto), MATCH_PROFILES_PATH, MATCH_PROFILE);
 
     postRequest(JOB_PROFILES_PATH, jobProfile)
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Linked ActionProfile was not found after MatchProfile"))
@@ -1192,7 +1192,7 @@ class JobProfileRestTest extends AbstractRestTest {
       JOB_PROFILES_PATH + "/" + jobProfileToUpdate.getProfile().getId(),
       jobProfileToUpdate.withAddedRelations(List.of(invalidAssociation))
     )
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Modify action cannot be used as a standalone action"))
@@ -1248,7 +1248,7 @@ class JobProfileRestTest extends AbstractRestTest {
 
     putRequest(JOB_PROFILES_PATH + "/" + jobProfileToUpdate.getProfile().getId(), jobProfileToUpdate.withAddedRelations(
       List.of(invalidAssociationMatchToJobProfile, invalidAssociationActionToMatch)))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Modify action cannot be used right after a Match"))
@@ -1369,7 +1369,7 @@ class JobProfileRestTest extends AbstractRestTest {
 
     createdJobProfile.getProfile().setName(JOB_PROFILE_1.getProfile().getName());
     putRequest(JOB_PROFILES_PATH + "/" + createdJobProfile.getProfile().getId(), createdJobProfile)
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should hard delete profile on DELETE")
@@ -1428,7 +1428,7 @@ class JobProfileRestTest extends AbstractRestTest {
       "createMapping");
 
     postRequest(JOB_PROFILES_PATH, jobProfile)
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("Job profile read-only 'child' field should be empty"))
       .body("errors[1].message", is("Job profile read-only 'parent' field should be empty"));
   }
@@ -1447,7 +1447,7 @@ class JobProfileRestTest extends AbstractRestTest {
       JOB_PROFILES_PATH + "/" + jobProfile.getProfile().getId(),
       JOB_PROFILE_NOT_EMPTY_CHILD_AND_PARENT.withAddedRelations(null)
     )
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("Job profile read-only 'child' field should be empty"))
       .body("errors[1].message", is("Job profile read-only 'parent' field should be empty"));
   }

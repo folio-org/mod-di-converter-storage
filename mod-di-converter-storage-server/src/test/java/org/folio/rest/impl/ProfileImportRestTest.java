@@ -1,10 +1,10 @@
 package org.folio.rest.impl;
 
-import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
-import static org.apache.http.HttpStatus.SC_CREATED;
-import static org.apache.http.HttpStatus.SC_OK;
-import static org.apache.http.HttpStatus.SC_UNPROCESSABLE_ENTITY;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.folio.HttpStatus.SC_BAD_REQUEST;
+import static org.folio.HttpStatus.SC_CREATED;
+import static org.folio.HttpStatus.SC_OK;
+import static org.folio.HttpStatus.SC_UNPROCESSABLE_CONTENT;
 import static org.folio.rest.jaxrs.model.ProfileType.ACTION_PROFILE;
 import static org.folio.rest.jaxrs.model.ProfileType.JOB_PROFILE;
 import static org.folio.rest.jaxrs.model.ProfileType.MAPPING_PROFILE;
@@ -271,7 +271,7 @@ class ProfileImportRestTest extends AbstractRestTest {
         jobProfileId, matchProfileId, actionProfileId, mappingProfileId);
 
     postRequest(PROFILE_SNAPSHOT_PATH, importWrapper.encode())
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("Modify action cannot be used as a standalone action"));
   }
 
@@ -344,7 +344,8 @@ class ProfileImportRestTest extends AbstractRestTest {
     postRequest(PROFILE_SNAPSHOT_PATH, importWrapper.encode())
       .statusCode(SC_BAD_REQUEST)
       .body(is(String.format("Imported snapshot contains conflicting definitions for %s id '%s'; "
-        + "all occurrences of a profile within a snapshot must be identical", ACTION_PROFILE, actionProfileId)));
+                             + "all occurrences of a profile within a snapshot must be identical", ACTION_PROFILE,
+        actionProfileId)));
   }
 
   @DisplayName("should re-import the same snapshot with repeated profiles (overlay) without failing")

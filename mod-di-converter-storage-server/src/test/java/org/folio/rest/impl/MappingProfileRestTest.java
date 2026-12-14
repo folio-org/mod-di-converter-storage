@@ -1,11 +1,11 @@
 package org.folio.rest.impl;
 
-import static org.apache.http.HttpStatus.SC_CONFLICT;
-import static org.apache.http.HttpStatus.SC_CREATED;
-import static org.apache.http.HttpStatus.SC_NOT_FOUND;
-import static org.apache.http.HttpStatus.SC_NO_CONTENT;
-import static org.apache.http.HttpStatus.SC_OK;
-import static org.apache.http.HttpStatus.SC_UNPROCESSABLE_ENTITY;
+import static org.folio.HttpStatus.SC_CONFLICT;
+import static org.folio.HttpStatus.SC_CREATED;
+import static org.folio.HttpStatus.SC_NOT_FOUND;
+import static org.folio.HttpStatus.SC_NO_CONTENT;
+import static org.folio.HttpStatus.SC_OK;
+import static org.folio.HttpStatus.SC_UNPROCESSABLE_CONTENT;
 import static org.folio.rest.jaxrs.model.ActionProfile.Action.CREATE;
 import static org.folio.rest.jaxrs.model.ActionProfile.Action.MODIFY;
 import static org.folio.rest.jaxrs.model.ActionProfile.Action.UPDATE;
@@ -115,7 +115,7 @@ class MappingProfileRestTest extends AbstractRestTest {
   void shouldReturnBadRequestOnPost() {
     createProfiles();
     postRequest(MAPPING_PROFILES_PATH, new JsonObject().toString())
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should default marcMappingDetails action to ADD on POST when action is missing")
@@ -150,7 +150,7 @@ class MappingProfileRestTest extends AbstractRestTest {
       .body("profile.userInfo.userName", is("@janedoe"));
 
     postRequest(MAPPING_PROFILES_PATH, MAPPING_PROFILE_1)
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should create profile with given ID on POST")
@@ -169,7 +169,7 @@ class MappingProfileRestTest extends AbstractRestTest {
         .withTags(new Tags().withTagList(Arrays.asList("lorem", "ipsum")))
         .withIncomingRecordType(EntityType.MARC_BIBLIOGRAPHIC)
         .withExistingRecordType(EntityType.INSTANCE)))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("The field mapping profile with id 'OLA' already exists"));
   }
 
@@ -197,7 +197,7 @@ class MappingProfileRestTest extends AbstractRestTest {
   @Test
   void shouldNotCreateProfileOnPostWithoutRepeatableSubfieldsAndWithoutDeleteExistingAction() {
     postRequest(MAPPING_PROFILES_PATH, MAPPING_PROFILE_WITH_EMPTY_SUBFIELDS_AND_NOT_DELETE_EXISTING_ACTION)
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should create profile with apostrophe in name on POST")
@@ -212,14 +212,14 @@ class MappingProfileRestTest extends AbstractRestTest {
       .body("profile.userInfo.userName", is("@janedoe"));
 
     postRequest(MAPPING_PROFILES_PATH, MAPPING_PROFILE_5)
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should return 422 when PUT body is invalid")
   @Test
   void shouldReturnBadRequestOnPut() {
     putRequest(MAPPING_PROFILES_PATH + "/" + UUID.randomUUID(), new JsonObject().toString())
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should return 404 when PUT targets a non-existent profile")
@@ -246,7 +246,7 @@ class MappingProfileRestTest extends AbstractRestTest {
     // act + assert
     createdProfile.getProfile().setName(MAPPING_PROFILE_1.getProfile().getName());
     putRequest(MAPPING_PROFILES_PATH + "/" + createdProfile.getProfile().getId(), createdProfile)
-      .statusCode(SC_UNPROCESSABLE_ENTITY);
+      .statusCode(SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should update profile on PUT")
@@ -609,7 +609,7 @@ class MappingProfileRestTest extends AbstractRestTest {
         .withMasterProfileType(ProfileType.ACTION_PROFILE)
         .withMasterProfileId(actionProfileUpdateDto.getProfile().getId())
         .withDetailProfileType(ProfileType.MAPPING_PROFILE))))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Action profile 'Test Action Profile' can not be linked to this Mapping profile. "
@@ -637,7 +637,7 @@ class MappingProfileRestTest extends AbstractRestTest {
         .withMasterProfileType(ProfileType.ACTION_PROFILE)
         .withMasterProfileId(actionProfileUpdateDto.getProfile().getId())
         .withDetailProfileType(ProfileType.MAPPING_PROFILE))))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Unable to complete requested change. "
@@ -687,7 +687,7 @@ class MappingProfileRestTest extends AbstractRestTest {
           .withMasterProfileType(ProfileType.ACTION_PROFILE)
           .withMasterProfileId(actionProfileUpdateDto.getProfile().getId())
           .withDetailProfileType(ProfileType.MAPPING_PROFILE))))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Action profile 'Test Action Profile1' can not be linked to this Mapping profile. "
@@ -704,7 +704,7 @@ class MappingProfileRestTest extends AbstractRestTest {
             .withId(actionProfileUpdateDto.getProfile().getId())
             .withContent(actionProfileUpdateDto)
             .withContentType(ACTION_PROFILE)))))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Can not update MappingProfile recordType and linked ActionProfile recordType are different")
@@ -742,7 +742,7 @@ class MappingProfileRestTest extends AbstractRestTest {
           .withMasterProfileType(ProfileType.ACTION_PROFILE)
           .withMasterProfileId(actionProfileUpdateDto.getProfile().getId())
           .withDetailProfileType(ProfileType.MAPPING_PROFILE))))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Unable to complete requested change. "
@@ -757,7 +757,7 @@ class MappingProfileRestTest extends AbstractRestTest {
   void shouldReturnBadRequestWhenChildOrParentProfileNotEmptyOnPost() {
     createProfiles();
     postRequest(MAPPING_PROFILES_PATH, MAPPING_PROFILE_NOT_EMPTY_CHILD_AND_PARENT)
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("The field mapping profile read-only 'child' field should be empty"))
       .body("errors[1].message", is("The field mapping profile read-only 'parent' field should be empty"));
   }
@@ -778,7 +778,7 @@ class MappingProfileRestTest extends AbstractRestTest {
     // assert
     putRequest(MAPPING_PROFILES_PATH + "/" + createdProfile.getProfile().getId(),
       MAPPING_PROFILE_NOT_EMPTY_CHILD_AND_PARENT)
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("The field mapping profile read-only 'child' field should be empty"))
       .body("errors[1].message", is("The field mapping profile read-only 'parent' field should be empty"));
   }

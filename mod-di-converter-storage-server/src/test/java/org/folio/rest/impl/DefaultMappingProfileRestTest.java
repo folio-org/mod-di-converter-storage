@@ -1,6 +1,5 @@
 package org.folio.rest.impl;
 
-import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.folio.support.ProfileFixtures.MAPPING_PROFILE_1;
 import static org.folio.support.TestUtil.MAPPING_PROFILES_PATH;
 import static org.hamcrest.core.Is.is;
@@ -8,7 +7,7 @@ import static org.hamcrest.core.Is.is;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.stream.Stream;
-import org.apache.http.HttpStatus;
+import org.folio.HttpStatus;
 import org.folio.rest.jaxrs.model.MappingProfileUpdateDto;
 import org.folio.rest.jaxrs.model.Tags;
 import org.folio.support.AbstractDefaultProfileTest;
@@ -46,7 +45,7 @@ class DefaultMappingProfileRestTest extends AbstractDefaultProfileTest {
   @MethodSource("defaultMappingProfileIds")
   void shouldReturnBadRequestOnPutWithDefaultProfiles(String id) {
     putRequest(MAPPING_PROFILES_PATH + "/" + id, MAPPING_PROFILE_1)
-      .statusCode(SC_BAD_REQUEST);
+      .statusCode(HttpStatus.SC_BAD_REQUEST);
   }
 
   @DisplayName("should return 400 when attempting to DELETE a default mapping profile")
@@ -54,7 +53,7 @@ class DefaultMappingProfileRestTest extends AbstractDefaultProfileTest {
   @MethodSource("defaultMappingProfileIds")
   void shouldReturnBadRequestOnDeleteWithDefaultProfiles(String id) {
     deleteRequest(MAPPING_PROFILES_PATH + "/" + id)
-      .statusCode(SC_BAD_REQUEST);
+      .statusCode(HttpStatus.SC_BAD_REQUEST);
   }
 
   private static Stream<String> defaultMappingProfileIds() {
