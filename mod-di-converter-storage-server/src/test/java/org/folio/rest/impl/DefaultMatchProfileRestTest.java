@@ -1,6 +1,5 @@
 package org.folio.rest.impl;
 
-import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
 import static org.folio.support.ProfileFixtures.MATCH_PROFILE_1;
 import static org.folio.support.TestUtil.MATCH_PROFILES_PATH;
 import static org.hamcrest.Matchers.containsInAnyOrder;
@@ -9,7 +8,7 @@ import static org.hamcrest.core.Is.is;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.stream.Stream;
-import org.apache.http.HttpStatus;
+import org.folio.HttpStatus;
 import org.folio.rest.jaxrs.model.MatchProfileUpdateDto;
 import org.folio.rest.jaxrs.model.Tags;
 import org.folio.support.AbstractDefaultProfileTest;
@@ -79,7 +78,7 @@ class DefaultMatchProfileRestTest extends AbstractDefaultProfileTest {
   @MethodSource("defaultMatchProfileIdsRestrictedForUpdate")
   void shouldReturnBadRequestOnPutWithDefaultProfiles(String id) {
     putRequest(MATCH_PROFILES_PATH + "/" + id, MATCH_PROFILE_1)
-      .statusCode(SC_BAD_REQUEST);
+      .statusCode(HttpStatus.SC_BAD_REQUEST);
   }
 
   @DisplayName("should return 400 when attempting to DELETE a restricted default match profile")
@@ -87,7 +86,7 @@ class DefaultMatchProfileRestTest extends AbstractDefaultProfileTest {
   @MethodSource("defaultMatchProfileIdsRestrictedForDeletion")
   void shouldReturnBadRequestOnDeleteWithDefaultProfiles(String id) {
     deleteRequest(MATCH_PROFILES_PATH + "/" + id)
-      .statusCode(SC_BAD_REQUEST);
+      .statusCode(HttpStatus.SC_BAD_REQUEST);
   }
 
   private static Stream<String> defaultMatchProfileIdsRestrictedForUpdate() {

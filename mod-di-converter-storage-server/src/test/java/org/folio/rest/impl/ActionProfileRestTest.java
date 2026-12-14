@@ -33,7 +33,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import org.apache.http.HttpStatus;
+import org.folio.HttpStatus;
 import org.folio.rest.jaxrs.model.ActionProfile;
 import org.folio.rest.jaxrs.model.ActionProfileUpdateDto;
 import org.folio.rest.jaxrs.model.EntityType;
@@ -73,7 +73,7 @@ class ActionProfileRestTest extends AbstractRestTest {
         .withName("Invalid Delete Action Profile")
         .withAction(DELETE)
         .withFolioRecord(INSTANCE)))
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is(INVALID_ACTION_PROFILE_DELETE_ACTION_TYPE));
   }
 
@@ -137,7 +137,7 @@ class ActionProfileRestTest extends AbstractRestTest {
         .withName("Invalid Action Profile")
         .withAction(CREATE)
         .withFolioRecord(MARC_BIBLIOGRAPHIC)))
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("Can't create ActionProfile for MARC Bib record type with Create action"));
   }
 
@@ -153,7 +153,7 @@ class ActionProfileRestTest extends AbstractRestTest {
       .body("profile.userInfo.userName", is("@janedoe"));
 
     postRequest(ACTION_PROFILES_PATH, ACTION_PROFILE_1)
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY);
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should not override default action/folio-record on update for each FolioRecord type")
@@ -180,7 +180,7 @@ class ActionProfileRestTest extends AbstractRestTest {
         .withTags(new Tags().withTagList(Arrays.asList("lorem", "ipsum", "dolor")))
         .withAction(CREATE)
         .withFolioRecord(MARC_BIBLIOGRAPHIC)))
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("Action profile with id 'GOA' already exists"));
   }
 
@@ -188,7 +188,7 @@ class ActionProfileRestTest extends AbstractRestTest {
   @Test
   void shouldReturnBadRequestOnPut() {
     putRequest(ACTION_PROFILES_PATH + "/" + UUID.randomUUID(), new JsonObject().toString())
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY);
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should return 422 when MARC Bib record type and CREATE action are used on PUT")
@@ -199,7 +199,7 @@ class ActionProfileRestTest extends AbstractRestTest {
 
     putRequest(ACTION_PROFILES_PATH + "/" + ACTION_PROFILE_4.getProfile().getId(),
       ACTION_PROFILE_4.withProfile(ACTION_PROFILE_4.getProfile().withAction(CREATE)))
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("Can't create ActionProfile for MARC Bib record type with Create action"));
   }
 
@@ -223,7 +223,7 @@ class ActionProfileRestTest extends AbstractRestTest {
 
     createdProfile.getProfile().setName(ACTION_PROFILE_1.getProfile().getName());
     putRequest(ACTION_PROFILES_PATH + "/" + createdProfile.getProfile().getId(), createdProfile)
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY);
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should update profile description on PUT")
@@ -561,7 +561,7 @@ class ActionProfileRestTest extends AbstractRestTest {
         .withDetailProfileType(ProfileType.MAPPING_PROFILE)
         .withDetailProfileId(mappingProfileUpdateDto.getId())
         .withMasterProfileType(ProfileType.ACTION_PROFILE))))
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Mapping profile 'Test Mapping Profile' can not be linked to this Action profile. "
@@ -590,7 +590,7 @@ class ActionProfileRestTest extends AbstractRestTest {
         .withDetailProfileType(ProfileType.MAPPING_PROFILE)
         .withDetailProfileId(mappingProfileUpdateDto.getId())
         .withMasterProfileType(ProfileType.ACTION_PROFILE))))
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Unable to complete requested change. "
@@ -641,7 +641,7 @@ class ActionProfileRestTest extends AbstractRestTest {
           .withDetailProfileType(ProfileType.MAPPING_PROFILE)
           .withDetailProfileId(mappingProfileUpdateDto.getProfile().getId())
           .withMasterProfileType(ProfileType.ACTION_PROFILE))))
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Mapping profile 'Test Mapping Profile1' can not be linked to this Action profile. "
@@ -658,7 +658,7 @@ class ActionProfileRestTest extends AbstractRestTest {
             .withId(mappingProfileUpdateDto.getId())
             .withContent(mappingProfileUpdateDto)
             .withContentType(MAPPING_PROFILE)))))
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Can not update ActionProfile recordType and linked MappingProfile recordType are different")
@@ -693,7 +693,7 @@ class ActionProfileRestTest extends AbstractRestTest {
           .withDetailProfileType(ProfileType.MAPPING_PROFILE)
           .withDetailProfileId(mappingProfileUpdateDto.getProfile().getId())
           .withMasterProfileType(ProfileType.ACTION_PROFILE))))
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Unable to complete requested change. "
@@ -707,7 +707,7 @@ class ActionProfileRestTest extends AbstractRestTest {
   @Test
   void shouldReturnBadRequestIfChildOrParentProfileIsNotEmptyOnPost() {
     postRequest(ACTION_PROFILES_PATH, ACTION_PROFILE_NOT_EMPTY_CHILD_AND_PARENT)
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("Action profile read-only 'child' field should be empty"))
       .body("errors[1].message", is("Action profile read-only 'parent' field should be empty"));
   }
@@ -723,7 +723,7 @@ class ActionProfileRestTest extends AbstractRestTest {
 
     putRequest(ACTION_PROFILES_PATH + "/" + actionProfileUpdateDto.getProfile().getId(),
       ACTION_PROFILE_NOT_EMPTY_CHILD_AND_PARENT)
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY)
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT)
       .body("errors[0].message", is("Action profile read-only 'child' field should be empty"))
       .body("errors[1].message", is("Action profile read-only 'parent' field should be empty"));
   }

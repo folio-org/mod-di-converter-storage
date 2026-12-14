@@ -13,7 +13,7 @@ import io.vertx.junit5.VertxExtension;
 import io.vertx.junit5.VertxTestContext;
 import java.util.Map;
 import java.util.UUID;
-import org.apache.http.HttpStatus;
+import org.folio.HttpStatus;
 import org.folio.dataimport.testsupport.rest.BaseRestTest;
 import org.folio.rest.RestVerticle;
 import org.folio.rest.jaxrs.model.ActionProfile;

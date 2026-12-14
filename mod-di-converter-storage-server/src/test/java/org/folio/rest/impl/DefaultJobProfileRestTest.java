@@ -1,10 +1,10 @@
 package org.folio.rest.impl;
 
-import static org.apache.http.HttpStatus.SC_BAD_REQUEST;
-import static org.apache.http.HttpStatus.SC_CREATED;
-import static org.apache.http.HttpStatus.SC_OK;
-import static org.apache.http.HttpStatus.SC_UNPROCESSABLE_ENTITY;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.folio.HttpStatus.SC_BAD_REQUEST;
+import static org.folio.HttpStatus.SC_CREATED;
+import static org.folio.HttpStatus.SC_OK;
+import static org.folio.HttpStatus.SC_UNPROCESSABLE_CONTENT;
 import static org.folio.rest.jaxrs.model.ActionProfile.Action.DELETE;
 import static org.folio.rest.jaxrs.model.ActionProfile.Action.UPDATE;
 import static org.folio.rest.jaxrs.model.ActionProfile.FolioRecord.MARC_AUTHORITY;
@@ -27,7 +27,6 @@ import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 import java.util.stream.Stream;
-import org.apache.http.HttpStatus;
 import org.folio.rest.jaxrs.model.ActionProfile;
 import org.folio.rest.jaxrs.model.ActionProfileUpdateDto;
 import org.folio.rest.jaxrs.model.EntityType;
@@ -168,7 +167,7 @@ class DefaultJobProfileRestTest extends AbstractRestTest {
         .withName("Delete MARC-Authority3")
         .withDataType(MARC))
       .withAddedRelations(List.of(jobToMatchAssociation, matchToActionAssociation)))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Delete MARC-AUTHORITY action profile must be placed in the for-matches branch "
@@ -217,7 +216,7 @@ class DefaultJobProfileRestTest extends AbstractRestTest {
         .withDataType(MARC))
       .withAddedRelations(
         List.of(jobToMatchAssociation, matchToUpdateActionAssociation, matchToDeleteActionAssociation)))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Delete MARC-AUTHORITY action profile cannot be placed next to other "
@@ -257,7 +256,7 @@ class DefaultJobProfileRestTest extends AbstractRestTest {
         .withName("Delete MARC-Authority5")
         .withDataType(MARC))
       .withAddedRelations(List.of(jobToMatchAssociation, matchToActionAssociation)))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Delete MARC-AUTHORITY action profile must be placed in the for-matches branch "
@@ -265,7 +264,8 @@ class DefaultJobProfileRestTest extends AbstractRestTest {
       ));
   }
 
-  @DisplayName("should return 200 OK when putting job profile with delete MARC-Authority as first action under MARC-Authority match profile")
+  @DisplayName(
+    "should return 200 OK when putting job profile with delete MARC-Authority as first action under MARC-Authority match profile")
   @Test
   @SuppressWarnings("checkstyle:LineLength")
   void shouldReturnOkOnPutJobProfileWithDeleteMarcAuthorityAsFirstActionUnderMarcAuthorityMatchProfile() {
@@ -336,7 +336,7 @@ class DefaultJobProfileRestTest extends AbstractRestTest {
       .withProfile(jobProfileToUpdate.getProfile())
       .withAddedRelations(List.of(matchToDeleteActionAssociation))
       .withDeletedRelations(List.of(matchToUpdateActionAssociation)))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Delete MARC-AUTHORITY action profile must be placed in the for-matches branch "
@@ -376,7 +376,7 @@ class DefaultJobProfileRestTest extends AbstractRestTest {
     putRequest(JOB_PROFILES_PATH + "/" + jobProfileId, jobProfileToUpdate
       .withAddedRelations(List.of(matchToDeleteActionAssociation))
       .withDeletedRelations(List.of(matchToUpdateActionAssociation)))
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Delete MARC-AUTHORITY action profile cannot be placed next "
@@ -416,7 +416,7 @@ class DefaultJobProfileRestTest extends AbstractRestTest {
       .withAddedRelations(List.of(marcBibMatchToDeleteActionAssociation))
       .withDeletedRelations(List.of(matchToUpdateActionAssociation))
     )
-      .statusCode(SC_UNPROCESSABLE_ENTITY)
+      .statusCode(SC_UNPROCESSABLE_CONTENT)
       .body("errors", hasItem(
         hasEntry(is("message"),
           is("Delete MARC-AUTHORITY action profile must be placed in the for-matches branch "
@@ -428,7 +428,7 @@ class DefaultJobProfileRestTest extends AbstractRestTest {
   @Test
   void shouldReturnDefaultProfilesListOnGet() {
     getRequest(JOB_PROFILES_PATH)
-      .statusCode(HttpStatus.SC_OK)
+      .statusCode(SC_OK)
       .body("totalRecords", greaterThanOrEqualTo(6));
   }
 
@@ -455,7 +455,7 @@ class DefaultJobProfileRestTest extends AbstractRestTest {
   @Test
   void shouldReturnWithHiddenProfilesOnGet() {
     getRequest(JOB_PROFILES_PATH + "?showHidden=true")
-      .statusCode(HttpStatus.SC_OK)
+      .statusCode(SC_OK)
       .body("totalRecords", greaterThanOrEqualTo(7));
   }
 
@@ -483,14 +483,14 @@ class DefaultJobProfileRestTest extends AbstractRestTest {
     // Add tags to default profile
     putRequest(JOB_PROFILES_PATH + "/" + DEFAULT_MARC_AUTHORITY_PROFILE_ID,
       new JobProfileUpdateDto().withProfile(profile.withTags(tags)))
-      .statusCode(HttpStatus.SC_OK)
+      .statusCode(SC_OK)
       .body("tags.tagList", Is.is(tags.getTagList()));
 
     profile = getJobProfile(DEFAULT_MARC_AUTHORITY_PROFILE_ID);
     // Delete tags from default profile
     putRequest(JOB_PROFILES_PATH + "/" + DEFAULT_MARC_AUTHORITY_PROFILE_ID,
       new JobProfileUpdateDto().withProfile(profile.withTags(new Tags().withTagList(Collections.emptyList()))))
-      .statusCode(HttpStatus.SC_OK)
+      .statusCode(SC_OK)
       .body("tags.tagList", Is.is(Matchers.empty()));
   }
 

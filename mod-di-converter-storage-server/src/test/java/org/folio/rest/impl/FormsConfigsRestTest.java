@@ -12,7 +12,7 @@ import static org.hamcrest.Matchers.notNullValue;
 import io.vertx.core.json.Json;
 import io.vertx.core.json.JsonObject;
 import io.vertx.junit5.VertxTestContext;
-import org.apache.http.HttpStatus;
+import org.folio.HttpStatus;
 import org.folio.rest.jaxrs.model.FormConfig;
 import org.folio.support.AbstractRestTest;
 import org.junit.jupiter.api.DisplayName;
@@ -69,7 +69,7 @@ class FormsConfigsRestTest extends AbstractRestTest {
       .withConfig(new JsonObject());
 
     postRequest(FORMS_CONFIGS_PATH, invalidConfig)
-      .statusCode(HttpStatus.SC_UNPROCESSABLE_ENTITY);
+      .statusCode(HttpStatus.SC_UNPROCESSABLE_CONTENT);
   }
 
   @DisplayName("should return form config on GET by form name")
